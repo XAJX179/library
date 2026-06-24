@@ -11,6 +11,11 @@ class Library {
   addBook(book) {
     this.books.push(book)
   }
+
+  removeBook(uid) {
+    const index = this.#books.findIndex((book) => book.uuid == uid)
+    this.#books.splice(index, 1)
+  }
 }
 
 class Book {
@@ -49,5 +54,9 @@ console.log(lib)
 console.log(lib.books)
 
 book1.toggleReadStatus()
+
+console.log(lib.books)
+
+lib.removeBook(book2.uuid)
 
 console.log(lib.books)
